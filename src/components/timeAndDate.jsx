@@ -6,7 +6,7 @@ export default function TimeAndDate() {
 	useEffect(() => {
 		const interval = setInterval(() => {
 			setDate(new Date());
-		}, 100);
+		}, 1000);
 
 		return () => clearInterval(interval);
 	}, []);
@@ -26,8 +26,8 @@ export default function TimeAndDate() {
 	};
 
 	return (
-		<div>
+		<span>
 			{formatDate(date)}
-		</div>
+		</span>
 	);
 }

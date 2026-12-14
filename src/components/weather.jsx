@@ -78,10 +78,10 @@ export default function Weather() {
     }, []);
 
     return (
-        <div>
+        <span>
             Montréal, QC
             {!weatherState.error && weatherState.temperature !== null
                 && `, ${weatherState.temperature}°C ${getWeatherIcon(weatherState.weatherCode, weatherState.isDay)}`}
-        </div>
+        </span>
     );
 }

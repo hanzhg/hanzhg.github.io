@@ -12,6 +12,8 @@
     --disco-background: #f2f2f2;
     font-family: Inter, Arial, sans-serif;
     font-feature-settings: 'liga'1, 'calt'1;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 /* small utility for scrollable containers to avoid inline styles */
@@ -45,7 +47,7 @@
 body,
 html,
 #root {
-    transition: var(--transition-speed);
+    transition: background-color var(--transition-speed);
     background-color: var(--background);
     overflow: hidden;
     margin: 0;
@@ -62,7 +64,7 @@ html,
     font-weight: 700;
     user-select: none;
     font-size: 21pt;
-    transition: var(--transition-speed);
+    transition: color var(--transition-speed);
     color: var(--text-primary);
 }
 
@@ -80,6 +82,11 @@ canvas {
     margin: 0;
     height: fit-content;
     text-align: center;
+    list-style: none;
+}
+
+#icons li {
+    display: inline-block;
 }
 
 #icons a {
@@ -87,7 +94,7 @@ canvas {
     text-align: center;
     font-size: 32px;
     margin: 15px;
-    transition: var(--transition-speed);
+    transition: color var(--transition-speed);
     color: var(--text-primary);
 }
 
@@ -95,22 +102,32 @@ canvas {
     text-align: center;
     color: var(--text-primary);
     max-width: 880px;
+    transition: color var(--transition-speed);
 }
 
 #content img {
     display: block;
     margin: 0 auto 10px;
-    animation: fadeIn ease 1s;
     width: clamp(150px, 25vw, 400px);
     object-fit: contain;
     max-width: 50%;
 }
 
 .intro-text {
-    display: inline-block;
-    line-height: 2;
-    font-size: clamp(9px, 2vw, 18px);
-    transition: var(--transition-speed);
+    width: min(100%, 700px);
+    margin: 0 auto;
+    line-height: 1.75;
+    font-size: clamp(15px, 1.4vw, 18px);
+    transition: color var(--transition-speed);
+}
+
+.intro-text p {
+    margin: 0 0 5px;
+    transition: color var(--transition-speed);
+}
+
+#content .intro-text p:last-of-type {
+    margin-bottom: 0;
 }
 
 input {
@@ -274,7 +291,7 @@ select {
 .sidebar a {
     text-decoration: none;
     color: var(--text-primary);
-    transition: var(--transition-speed);
+    transition: color var(--transition-speed);
 }
 
 @keyframes fadeIn {
@@ -285,6 +302,12 @@ select {
     100% {
         opacity: 1;
     }
+}
+
+#content img,
+#content .intro-text > p,
+#content > nav {
+    animation: fadeIn 200ms ease backwards;
 }
 
 .centered {
@@ -430,14 +453,14 @@ select {
 .calculator-brand {
     font-size: 24px;
     text-align: center;
-    transition: var(--transition-speed);
+    transition: color var(--transition-speed);
     font-weight: bold;
 }
 
 .calculator-subtext {
     font-size: 16px;
     padding-top: 5px;
-    transition: var(--transition-speed);
+    transition: color var(--transition-speed);
     font-weight: lighter;
     letter-spacing: 0.5px;
 }
@@ -456,7 +479,8 @@ select {
     text-overflow: ellipsis;
     white-space: nowrap;
     z-index: 10;
-    transition: var(--transition-speed);
+    transition: color var(--transition-speed), background-color var(--transition-speed),
+        border-color var(--transition-speed);
     font-weight: 600;
 }
 
@@ -537,7 +561,7 @@ select {
     align-items: center;
     font-size: calc(5rem + 0.5vw);
     color: var(--text-primary);
-    transition: var(--transition-speed);
+    transition: color var(--transition-speed);
 }
 
 #timer span {
@@ -580,6 +604,7 @@ select {
     position: sticky;
     top: 0;
     background: var(--background);
+    transition: background-color var(--transition-speed);
 }
 
 #stopwatch-menu {
@@ -1107,6 +1132,12 @@ select {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    #content img,
+    #content .intro-text > p,
+    #content > nav {
+        animation: none;
+    }
+
     .blackjack-card-frame:not(.placeholder) {
         animation: blackjack-card-accessible-deal 1ms linear both;
     }
@@ -1136,17 +1167,55 @@ select {
 p {
     font-size: var(--ui-font-size);
     color: var(--text-primary);
-    transition: var(--transition-speed);
+    transition: color var(--transition-speed);
 }
 
 label {
     user-select: none;
     font-size: var(--ui-font-size);
     color: var(--text-primary);
-    transition: var(--transition-speed);
+    transition: color var(--transition-speed);
 }
 
 @media (max-width: 768px) {
+    :root {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .homepage-centered {
+        height: calc(100dvh - 60px);
+        min-height: 0;
+        align-items: flex-start;
+        box-sizing: border-box;
+        padding: 8px 12px 12px;
+    }
+
+    .homepage-centered #content {
+        width: min(100%, 520px);
+    }
+
+    .homepage-centered #content img {
+        width: clamp(112px, 30vw, 140px);
+        max-width: 60%;
+    }
+
+    .homepage-centered .intro-text {
+        width: 100%;
+        font-size: 15px;
+        line-height: 1.4;
+        text-align: center;
+    }
+
+    .homepage-centered .intro-text p {
+        font-size: 15px;
+        margin-bottom: 6px;
+    }
+
+    .homepage-centered #icons a {
+        margin: 8px;
+        font-size: 26px;
+    }
+
     .centered.calculator-centered {
         height: calc(100dvh - 60px);
         min-height: 0;

@@ -70,7 +70,7 @@ export default function Canvas() {
     const [customColor, setCustomColor] = useState("#000000");
     const [selectedBrush, setSelectedBrush] = useState(BRUSHES[0]);
     const [mouseDown, setMouseDown] = useState(false);
-    const [lastPosition, setPosition] = useState({ x: 0, y: 0 });
+    const lastPositionRef = useRef({ x: 0, y: 0 });
     const [brushSize, setBrushSize] = useState(10);
     const hue = useRef(0);
 
@@ -113,6 +113,7 @@ export default function Canvas() {
     const drawFrame = useCallback((x, y) => {
         const currentContext = contextRef.current;
         if (!currentContext || !mouseDown) return;
+        const { x: lastX, y: lastY } = lastPositionRef.current;
 
         const setColor = (speed = 3) => {
                 if (selectedBrush === "Eraser") {
@@ -161,8 +162,8 @@ export default function Canvas() {
 
             for (let i = 0; i < lerps; i++) {
                 const t = i / lerps;
-                const xLerp = lerp(lastPosition.x, x, t);
-                const yLerp = lerp(lastPosition.y, y, t);
+                const xLerp = lerp(lastX, x, t);
+                const yLerp = lerp(lastY, y, t);
 
                 currentContext.beginPath();
                 currentContext.moveTo(xLerp - halfBrush, yLerp - halfBrush);
@@ -173,7 +174,7 @@ export default function Canvas() {
                 currentContext.globalCompositeOperation = "destination-out";
                 currentContext.lineWidth = brushSize * 1;
                 currentContext.beginPath();
-                currentContext.moveTo(lastPosition.x, lastPosition.y);
+                currentContext.moveTo(lastX, lastY);
                 currentContext.lineTo(x, y);
                 currentContext.stroke();
                 currentContext.globalCompositeOperation = "source-over";
@@ -183,20 +184,20 @@ export default function Canvas() {
                 currentContext.lineWidth = brushSize;
                 currentContext.lineJoin = "round";
                 currentContext.lineCap = "round";
-                currentContext.moveTo(lastPosition.x, lastPosition.y);
+                currentContext.moveTo(lastX, lastY);
                 
                 const midPoint = {
-                    x: (lastPosition.x + x) / 2,
-                    y: (lastPosition.y + y) / 2
+                    x: (lastX + x) / 2,
+                    y: (lastY + y) / 2
                 };
-                currentContext.quadraticCurveTo(lastPosition.x, lastPosition.y, midPoint.x, midPoint.y);
+                currentContext.quadraticCurveTo(lastX, lastY, midPoint.x, midPoint.y);
                 currentContext.lineTo(x, y);
                 currentContext.stroke();
             }
 
-            setPosition({ x, y });
+            lastPositionRef.current = { x, y };
         },
-        [lastPosition, mouseDown, selectedColor, customColor, brushSize, selectedBrush]
+        [mouseDown, selectedColor, customColor, brushSize, selectedBrush]
     );
 
     const clear = useCallback(() => {
@@ -224,7 +225,7 @@ export default function Canvas() {
     const handleMouseDown = useCallback((e) => {
         if (e.button !== 0) return;
         const { x, y } = getCanvasCoordinates(e);
-        setPosition({ x, y });
+        lastPositionRef.current = { x, y };
         setMouseDown(true);
     }, []);
 
@@ -251,7 +252,7 @@ export default function Canvas() {
     const handleTouchStart = useCallback((e) => {
         const touch = e.touches[0];
         const { x, y } = getCanvasCoordinates(touch);
-        setPosition({ x, y });
+        lastPositionRef.current = { x, y };
         setMouseDown(true);
     }, []);
 
@@ -312,7 +313,6 @@ export default function Canvas() {
                     onTouchStart={handleTouchStart}
                     onTouchEnd={handleTouchEnd}
                     onTouchMove={handleTouchMove}
-                    style={{ backgroundColor: "var(--background)" }}
                 />
             </div>
         </>
